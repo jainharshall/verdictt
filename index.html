@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verdict</title>
+<meta name="theme-color" content="#120a11">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a11;--ink:#f1ece4;--mute:#9b8f95;--line:rgba(255,255,255,.1);--brass:#d4af6a;--yes:#59c08a;--no:#e0584c;--paper:#e6e8ea;--type:#1b1a1f;
+--serif:"Instrument Serif",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 var(--mono);
+background:radial-gradient(70% 45% at 50% -5%,rgba(255,226,170,.22),transparent 70%),radial-gradient(90% 60% at 50% 120%,rgba(120,30,50,.28),transparent 70%),var(--bg);overflow-x:hidden}
+.beam{position:fixed;inset:0 0 auto 50%;width:min(1100px,140vw);height:100vh;transform:translateX(-50%);pointer-events:none;
+clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,232,190,.17),rgba(255,232,190,.02) 70%,transparent);animation:flick 1.4s steps(1) 1}
+@keyframes flick{0%{opacity:0}8%{opacity:.9}14%{opacity:.2}22%{opacity:1}30%{opacity:.5}40%,100%{opacity:1}}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;max-width:520px;margin:0 auto;padding:34px 20px 80px}
+.case{margin:0;text-align:center;color:var(--brass);font-size:13px;letter-spacing:.14em}
+h1{margin:6px 0 4px;text-align:center;font:400 clamp(72px,22vw,112px)/.9 var(--serif);letter-spacing:-.02em}
+.rule{margin:0 auto 18px;max-width:34ch;text-align:center;color:var(--mute);font-size:13px}
+.stage{position:relative;width:196px;height:196px;margin:0 auto 22px}
+.stage svg{width:100%;height:100%}
+.seg{fill:none;stroke:rgba(255,255,255,.12);stroke-width:5;stroke-linecap:round;transition:stroke .4s,filter .4s}
+.seg.yes{stroke:var(--yes);filter:drop-shadow(0 0 5px rgba(89,192,138,.7))}
+.seg.no{stroke:var(--no);filter:drop-shadow(0 0 5px rgba(224,88,76,.7))}
+.seg.sometimes,.seg.unclear{stroke:var(--brass);filter:drop-shadow(0 0 5px rgba(212,175,106,.7))}
+.count{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.count b{font:400 72px/1 var(--serif)}
+.count span{color:var(--mute);font-size:12px;margin-top:2px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+display:flex;align-items:center;padding:5px 5px 5px 20px;margin-bottom:10px;box-shadow:0 10px 40px -12px rgba(0,0,0,.6)}
+.glass:focus-within{border-color:rgba(255,226,170,.5)}
+input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;padding:12px 0}
+input::placeholder{color:#6f656b}
+input:focus{outline:0}
+button{border:0;border-radius:999px;padding:12px 20px;font:500 14px var(--mono);cursor:pointer;background:var(--ink);color:#1a1014;transition:transform .15s}
+button:active{transform:scale(.96)}
+button.brass{background:linear-gradient(180deg,#e4c27f,#b98f45);color:#2a1a08}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:4px 8px 6px;color:var(--mute);font-size:12px}
+.pips i{display:inline-block;width:9px;height:9px;margin-left:6px;border-radius:50%;background:var(--brass);box-shadow:0 0 8px rgba(212,175,106,.6)}
+.pips i.off{background:transparent;border:1px solid var(--mute);box-shadow:none}
+.msg{min-height:20px;margin:0 8px 8px;color:var(--brass);font-size:12px}
+.wrong{margin:0 8px 8px;font-size:12px;color:var(--no)}
+.wrong s{margin-right:10px}
+ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+li{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px 13px 40px;background:var(--paper);color:var(--type);border-radius:4px;box-shadow:0 8px 24px -10px rgba(0,0,0,.7);transform:rotate(-.5deg)}
+li:nth-child(even){transform:rotate(.6deg)}
+li::before{content:"";position:absolute;left:14px;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px #000}
+.stamp{flex:none;font:500 13px var(--mono);letter-spacing:.08em;border:2px solid;border-radius:3px;padding:1px 9px;transform:rotate(-5deg);animation:slam .32s cubic-bezier(.2,1.4,.4,1)}
+.stamp.yes{color:#1f8a58}.stamp.no{color:#c13a2f}.stamp.sometimes,.stamp.unclear{color:#9a7424}
+@keyframes slam{from{transform:scale(2.2) rotate(-5deg);opacity:0}60%{opacity:1}}
+.end{margin-top:26px;text-align:center;padding:30px 22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.big{display:inline-block;font:400 clamp(44px,14vw,64px)/1 var(--serif);border:3px solid;border-radius:6px;padding:4px 20px;transform:rotate(-4deg);animation:slam .45s cubic-bezier(.2,1.4,.4,1);margin-bottom:14px}
+.big.win{color:var(--yes)}.big.lose{color:var(--no)}
+.end p{margin:0 0 4px;color:var(--mute);font-size:13px}
+.end pre{font:inherit;font-size:14px;white-space:pre-wrap;margin:16px 0}
+.stats{display:flex;justify-content:center;gap:22px;margin-top:20px;font-size:12px;color:var(--mute)}
+.stats b{display:block;color:var(--ink);font:400 30px/1 var(--serif)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.stamp,.big,.beam{animation:none}}
+</style>
+</head>
+<body>
+<div class="beam"></div><div class="grain"></div>
+<main>
+  <p class="case" id="case"></p>
+  <h1>Verdict</h1>
+  <p class="rule">One secret word. Ten questions. Three guesses to name it.</p>
+
+  <div class="stage">
+    <svg id="ring" viewBox="0 0 140 140" role="img" aria-label="Questions used"></svg>
+    <div class="count"><b id="n">10</b><span>questions left</span></div>
+  </div>
+
+  <div id="play">
+    <form id="qform" class="glass">
+      <input id="q" maxlength="140" placeholder="Is it alive?" aria-label="Your question" autocomplete="off">
+      <button id="ask">Ask</button>
+    </form>
+    <form id="gform" class="glass">
+      <input id="g" maxlength="30" placeholder="Name the word" aria-label="Your guess" autocomplete="off">
+      <button class="brass">Deliver verdict</button>
+    </form>
+    <div class="meta"><span>Guesses</span><span class="pips" id="pips"></span></div>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="wrong" id="wrong"></p>
+  </div>
+
+  <ul id="log" aria-live="polite"></ul>
+
+  <section id="end" class="end" hidden>
+    <div class="big" id="big"></div>
+    <p id="endt"></p>
+    <pre id="share"></pre>
+    <button id="copy">Copy result</button>
+    <div class="stats" id="stats"></div>
+  </section>
+</main>
+
+<script>
+const MAXQ = 10, MAXG = 3;
+const day = Math.floor((Date.now() + 19800000 - Date.UTC(2026, 11, 7)) / 864e5); // IST midnight
+const KEY = "verdict:" + day;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let st = load(KEY, { qs: [], gs: [], done: false, won: false, word: "" });
+const save = () => put(KEY, st);
+
+async function api(path, body) {
+  const r = await fetch("/api/" + path, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  return r.json();
+}
+
+function ring() {
+  const c = 70, r = 58, p = (a) => `${(c + r * Math.cos(a)).toFixed(2)} ${(c + r * Math.sin(a)).toFixed(2)}`;
+  let h = "";
+  for (let i = 0; i < MAXQ; i++) {
+    const a0 = (-90 + i * 36 + 4) * Math.PI / 180, a1 = (-90 + (i + 1) * 36 - 4) * Math.PI / 180;
+    const q = st.qs[i];
+    h += `<path class="seg ${q ? q.a.toLowerCase() : ""}" d="M${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}"/>`;
+  }
+  $("ring").innerHTML = h;
+}
+
+function render() {
+  $("case").textContent = "CASE NO. " + String(day + 1).padStart(3, "0");
+  ring();
+  $("n").textContent = MAXQ - st.qs.length;
+  $("log").innerHTML = st.qs.slice().reverse()
+    .map((x) => `<li><span>${esc(x.q)}</span><b class="stamp ${x.a.toLowerCase()}">${x.a.toUpperCase()}</b></li>`).join("");
+  $("pips").innerHTML = Array.from({ length: MAXG }, (_, i) => `<i class="${i < MAXG - st.gs.length ? "" : "off"}"></i>`).join("");
+  $("wrong").innerHTML = st.gs.map((g) => `<s>${esc(g)}</s>`).join("");
+  $("ask").disabled = $("q").disabled = st.qs.length >= MAXQ;
+  $("play").hidden = st.done;
+  $("end").hidden = !st.done;
+  if (st.done) showEnd();
+}
+
+function showEnd() {
+  const icon = { Yes: "🟩", No: "🟥", Sometimes: "🟨" };
+  const row = st.qs.map((x) => icon[x.a] || "⬜").join("");
+  $("big").textContent = st.won ? "Solved" : "Unsolved";
+  $("big").className = "big " + (st.won ? "win" : "lose");
+  $("endt").textContent = st.won ? "The word was " + st.word + "." : "The word was " + st.word + ". Back tomorrow.";
+  $("share").textContent = `Verdict #${day + 1} ${st.won ? "solved" : "failed"}\n${row}\n${st.qs.length}/${MAXQ} questions, ${st.gs.length + (st.won ? 1 : 0)}/${MAXG} guesses`;
+  const s = load("verdict:stats", { streak: 0, best: 0, played: 0, wins: 0, last: -1 });
+  $("stats").innerHTML = [["Streak", s.streak], ["Best", s.best], ["Played", s.played], ["Won", s.wins]]
+    .map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join("");
+}
+
+function finish(won) {
+  st.done = true; st.won = won; save();
+  const s = load("verdict:stats", { streak: 0, best: 0, played: 0, wins: 0, last: -1 });
+  s.played++;
+  if (won) { s.wins++; s.streak = s.last === day - 1 ? s.streak + 1 : 1; } else s.streak = 0;
+  s.best = Math.max(s.best, s.streak); s.last = day;
+  put("verdict:stats", s);
+}
+
+$("qform").onsubmit = async (e) => {
+  e.preventDefault();
+  const q = $("q").value.trim();
+  if (q.length < 3 || st.qs.length >= MAXQ) return;
+  $("ask").disabled = true; $("msg").textContent = "The witness is thinking...";
+  try {
+    const d = await api("ask", { question: q });
+    if (d.error) $("msg").textContent = d.error;
+    else if (d.answer === "Guess") $("msg").textContent = d.note;
+    else { st.qs.push({ q, a: d.answer }); save(); $("q").value = ""; $("msg").textContent = ""; }
+  } catch { $("msg").textContent = "Could not reach the court. Check your connection."; }
+  render();
+};
+
+$("gform").onsubmit = async (e) => {
+  e.preventDefault();
+  const g = $("g").value.trim();
+  if (!g || st.gs.length >= MAXG) return;
+  try {
+    const d = await api("guess", { guess: g });
+    $("g").value = "";
+    if (d.correct) { st.word = g.toLowerCase(); finish(true); }
+    else {
+      st.gs.push(g); save();
+      $("msg").textContent = "Wrong word. The court is not convinced.";
+      if (st.gs.length >= MAXG) { st.word = (await api("guess", { reveal: true })).word; finish(false); }
+    }
+  } catch { $("msg").textContent = "Could not reach the court. Check your connection."; }
+  render();
+};
+
+$("copy").onclick = () => navigator.clipboard.writeText($("share").textContent).then(() => ($("copy").textContent = "Copied"));
+
+render();
+</script>
+</body>
+</html>
