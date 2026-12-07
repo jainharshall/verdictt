@@ -2,8 +2,8 @@ import { GoogleGenAI } from "@google/genai";
 import words from "../lib/words.js";
 
 const { todaysWord } = words;
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
-const FALLBACK = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
+const FALLBACK = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.8-flash";
 const json = (status, obj) => Response.json(obj, { status });
 
 const ai = new GoogleGenAI({});
