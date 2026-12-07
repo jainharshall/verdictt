@@ -1,4 +1,4 @@
-const { todaysWord } = require("./lib/words");
+const { todaysWord } = require("../lib/words");
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z]/g, "");
 const json = (obj) => ({ statusCode: 200, headers: { "content-type": "application/json" }, body: JSON.stringify(obj) });
 
